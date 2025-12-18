@@ -1,0 +1,65 @@
+﻿@model IEnumerable<GuestbookApp.Models.GuestbookEntry>
+
+@{
+    ViewData["Title"] = "Guestbook";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Guestbook Posts</h1>
+        <p class="lead">Check out what people are saying!</p>
+    </div>
+
+    <!-- 1. THE POST FEED -->
+    <div class="guestbook-feed mb-5">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var entry in Model.OrderByDescending(e => e.CreatedAt))
+            {
+                <div class="card mb-3 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0 text-primary">@entry.Name</h5>
+                            <small class="text-muted">@entry.CreatedAt.ToString("MMM dd, yyyy @ h:mm tt")</small>
+                        </div>
+                        <p class="card-text text-dark" style="white-space: pre-line;">@entry.Message</p>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-info text-center">No entries yet. Be the first to say hello!</div>
+        }
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- 2. THE SUBMISSION FORM (At the Bottom) -->
+    <div class="row justify-content-center">
+        <div class="col-md-6 mb-5">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white text-center">
+                    <h4 class="mb-0">Leave a Message</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label for="Name" class="form-label font-weight-bold">Name</label>
+                            <input name="Name" class="form-control" placeholder="Enter your name" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Message" class="form-label font-weight-bold">Message</label>
+                            <textarea name="Message" class="form-control" rows="4" placeholder="Write your comment here..." required></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Post Entry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
